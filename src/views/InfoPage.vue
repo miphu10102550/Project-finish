@@ -11,17 +11,48 @@
           <span class="hot-badge">HOT</span>
         </div>
         <div class="category-name">คอมประกอบ Next IT</div>
-        <button class="category-btn" @click="$router.push({ name: 'ShopComponent' })">
+        <button class="category-btn" @click="$router.push({ name: 'ShopComponent1' })">
         <span class="icon-cart"></span> เลือกดูสินค้า
         </button>
         </div>
         <div class="category-card">
         <div class="category-img-wrap">
-          <img src="@/image/19.png" class="category-img" alt="PC Executor" />
+          <img src="@/image/25.png" class="category-img" alt="PC Executor" />
         </div>
-        <div class="category-name">อุปกรณ์เสริม Next IT</div>
-        <button class="category-btn" @click="$router.push({ name: 'ShopComponent' })">
+        <div class="category-name">โปรโมชั่น 8.8 Next IT</div>
+        <button class="category-btn" @click="$router.push({ name: 'ShopComponent2' })">
         <span class="icon-cart"></span> เลือกดูสินค้า
+        </button>
+      </div>
+
+        <!-- New category card, same style as above -->
+        <div class="category-card">
+          <div class="category-img-wrap">
+            <img src="@/image/29.png" class="category-img" alt="PC Executor" />
+          </div>
+          <div class="category-name">มือถือ Next IT</div>
+          <button class="category-btn" @click="$router.push({ name: 'ShopComponent3' })">
+            <span class="icon-cart"></span> เลือกดูสินค้า
+          </button>
+        </div>
+      </div>
+      <div class="category-row-center">
+      <div class="category-card">
+        <div class="category-img-wrap">
+          <img src="@/image/47.png" class="category-img" alt="โน๊ตบุ๊ค Next IT" />
+        </div>
+        <div class="category-name">โน๊ตบุ๊ค Next IT</div>
+        <button class="category-btn" @click="$router.push({ name: 'ShopComponent4' })">
+          <span class="icon-cart"></span> เลือกดูสินค้า
+        </button>
+      </div>
+      <div class="category-card">
+        <div class="category-img-wrap">
+          <img src="@/image/48.png" class="category-img" alt="อุปกรณ์เกมมิ่ง Next IT" />
+        </div>
+        <div class="category-name">อุปกรณ์เกมมิ่ง Next IT</div>
+        <button class="category-btn" @click="$router.push({ name: 'ShopComponent5' })">
+          <span class="icon-cart"></span> เลือกดูสินค้า
         </button>
       </div>
     </div>
@@ -154,5 +185,32 @@ export default {
     width: 95vw;
     min-width: 0;
   }
+}
+</style>
+<style scoped>
+.banner-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 32px;
+  margin-top: 0;
+}
+.banner-img {
+  max-width: 100%;
+  width: 700px;
+  min-width: 320px;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px #0005;
+  background: #222;
+  object-fit: cover;
+  margin: 0 auto;
+  display: block;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.banner-img:hover {
+  transform: scale(1.03) translateY(-4px);
+  box-shadow: 0 8px 32px #ff2e4d55, 0 2px 8px #0008;
 }
 </style>

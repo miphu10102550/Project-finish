@@ -17,7 +17,7 @@
         <span class="price-label">ราคา</span>
         <span class="price-value">{{ product.price }} บาท</span>
       </div>
-  <router-link :to="`/product${idx+1}`" class="order-btn">สั่งซื้อตอนนี้เลย</router-link>
+  <router-link :to="getProductLink(idx)" class="order-btn">สั่งซื้อตอนนี้เลย</router-link>
     </div>
   </div>
 </template>
@@ -29,7 +29,7 @@ export default {
     return {
       products: [
         {
-          image: '/src/image/11.png',
+          image: '/src/image/pm-10.png',
           cpu: 'I5 13500',
           code: 'PC',
           specs: [
@@ -69,8 +69,145 @@ export default {
           ],
           price: '17,400',
         },
+        {
+          image: '/src/image/26.png',
+          cpu: 'I3-13100F',
+          code: 'PC',
+          specs: [
+            { icon: '🖥️', text: 'Intel i3-13100F' },
+            { icon: '🧩', text: 'H610M' },
+            { icon: '💾', text: 'RAM 16GB DDR4' },
+            { icon: '💽', text: 'SSD M.2 512GB' },
+            { icon: '🎮', text: 'RTX 3070 8GB' },
+            { icon: '🔌', text: 'POWER 650W 80+ White' },
+          ],
+          price: '19,990',
+        },
+        {
+          image: '/src/image/39.png',
+          cpu: 'I7-14700F',
+          code: 'PC',
+          specs: [
+            { icon: '🖥️', text: 'Intel i7-14700F' },
+            { icon: '🧩', text: 'MSI B760M' },
+            { icon: '💾', text: 'RAM 32GB DDR5' },
+            { icon: '💽', text: 'SSD M.2 1TB' },
+            { icon: '🎮', text: 'RTX 5070 12GB' },
+            { icon: '🔌', text: 'POWER 750W 80+ Bronze' },
+          ],
+          price: '48,990',
+        },
+        {
+          image: '/src/image/40.png',
+          cpu: 'RYZEN 5 7500F',
+          code: 'PC',
+          specs: [
+            { icon: '🖥️', text: 'RYZEN 5 7500F' },
+            { icon: '🧩', text: 'B650M' },
+            { icon: '💾', text: 'RAM 32GB DDR5' },
+            { icon: '💽', text: 'SSD M.2 1TB' },
+            { icon: '🎮', text: 'RX 9070 XT 16GB' },
+            { icon: '🔌', text: 'POWER 850W 80+ Gold' },
+          ],
+          price: '48,990',
+        },
+        {
+          image: '/src/image/41.png',
+          cpu: 'RYZEN 5 7600',
+          code: 'PC',
+          specs: [
+            { icon: '🖥️', text: 'AMD Ryzen 5 7600' },
+            { icon: '🧩', text: 'B650M' },
+            { icon: '💾', text: 'RAM 32GB DDR5' },
+            { icon: '💽', text: 'SSD M.2 1TB' },
+            { icon: '🎮', text: 'RTX 5070 12GB' },
+            { icon: '🔌', text: 'POWER 750W 80+ Bronze' },
+          ],
+          price: '39,990',
+        },
+        {
+          image: '/src/image/42.png',
+          cpu: 'RYZEN 7 8700F',
+          code: 'PC',
+          specs: [
+            { icon: '🖥️', text: 'AMD Ryzen 7 8700F' },
+            { icon: '🧩', text: 'B650M' },
+            { icon: '💾', text: 'RAM 32GB DDR5' },
+            { icon: '💽', text: 'SSD M.2 1TB' },
+            { icon: '🎮', text: 'RTX 5060 8GB' },
+            { icon: '🔌', text: 'POWER 650W 80+ Bronze' },
+          ],
+          price: '29,990',
+        },
+        {
+          image: '/src/image/43.png',
+          cpu: 'I5-14400F',
+          code: 'PC',
+          specs: [
+            { icon: '🖥️', text: 'Intel i5-14400F' },
+            { icon: '🧩', text: 'B760M' },
+            { icon: '💾', text: 'RAM 32GB DDR5' },
+            { icon: '💽', text: 'SSD M.2 1TB' },
+            { icon: '🎮', text: 'RTX 5060 8GB' },
+            { icon: '🔌', text: 'POWER 650W 80+ Bronze' },
+          ],
+          price: '28,990',
+        },
+        {
+          image: '/src/image/44.png',
+          cpu: 'I5-14400F',
+          code: 'PC',
+          specs: [
+            { icon: '🖥️', text: 'Intel i5-14400F' },
+            { icon: '🧩', text: 'B760M' },
+            { icon: '💾', text: 'RAM 32GB DDR5' },
+            { icon: '💽', text: 'SSD M.2 1TB' },
+            { icon: '🎮', text: 'RX 9060 XT 16GB' },
+            { icon: '🔌', text: 'POWER 650W 80+ Bronze' },
+          ],
+          price: '28,990',
+        },
+        {
+          image: '/src/image/45.png',
+          cpu: 'RYZEN 5 7500F',
+          code: 'PC',
+          specs: [
+            { icon: '🖥️', text: 'RYZEN 5 7500F' },
+            { icon: '🧩', text: 'B650M' },
+            { icon: '💾', text: 'RAM 32GB DDR5' },
+            { icon: '💽', text: 'SSD M.2 1TB' },
+            { icon: '🎮', text: 'RTX 5060 8GB' },
+            { icon: '🔌', text: 'POWER 600W 80+ White' },
+          ],
+          price: '27,990',
+        },
+        {
+          image: '/src/image/46.png',
+          cpu: 'I5-14400F',
+          code: 'PC',
+          specs: [
+            { icon: '🖥️', text: 'Intel i5-14400F' },
+            { icon: '🧩', text: 'H610M' },
+            { icon: '💾', text: 'RAM 32GB DDR4' },
+            { icon: '💽', text: 'SSD M.2 1TB' },
+            { icon: '🎮', text: 'RTX 4060 8GB' },
+            { icon: '🔌', text: 'POWER 550W 80+ Bronze' },
+          ],
+          price: '22,990',
+        },
       ],
     };
+  },
+  methods: {
+    getProductLink(idx) {
+      // If this is one of the last 9 products, link to /product15 - /product23
+      const total = this.products.length;
+      if (idx >= total - 9) {
+        return `/product${15 + (idx - (total - 9))}`;
+      }
+      // Otherwise, keep the default behavior
+      return `/product${idx + 1}`;
+    },
   },
 }
 </script>

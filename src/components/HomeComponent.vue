@@ -45,23 +45,33 @@
             </svg>
             <span class="nav-text">ตะกร้าสินค้า</span>
           </router-link>
-          <router-link to="/login" class="nav-btn login-btn">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-              <polyline points="10,17 15,12 10,7"/>
-              <line x1="15" y1="12" x2="3" y2="12"/>
-            </svg>
-            <span class="nav-text">เข้าสู่ระบบ</span>
-          </router-link>
-          <router-link to="/register" class="nav-btn register-btn">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <line x1="19" y1="8" x2="19" y2="14"/>
-              <line x1="22" y1="11" x2="16" y2="11"/>
-            </svg>
-            <span class="nav-text">สมัครสมาชิก</span>
-          </router-link>
+          <template v-if="isLoggedIn">
+            <router-link to="/profile" class="nav-btn profile-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/>
+              </svg>
+              <span class="nav-text">โปรไฟล์</span>
+            </router-link>
+            <button class="nav-btn logout-btn" @click="logout">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                <polyline points="10,17 15,12 10,7"/>
+                <line x1="15" y1="12" x2="3" y2="12"/>
+              </svg>
+              <span class="nav-text">ออกจากระบบ</span>
+            </button>
+          </template>
+          <template v-else>
+            <router-link to="/login" class="nav-btn login-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                <polyline points="10,17 15,12 10,7"/>
+                <line x1="15" y1="12" x2="3" y2="12"/>
+              </svg>
+              <span class="nav-text">เข้าสู่ระบบ</span>
+            </router-link>
+          </template>
         </div>
       </div>
     </nav>
@@ -97,18 +107,15 @@
     </div>
   </div>
   <div class="quick-link-row">
-  <a href="https://maru-shop.rdcw.xyz/" target="_blank" class="quick-link-card">
+  <router-link to="/info" class="quick-link-card">
     <img src="@/image/5-transparent.png" alt="สินค้าทั้งหมด" class="quick-link-img" />
-  </a>
-  <a href="https://maru-shop.rdcw.xyz/" target="_blank" class="quick-link-card">
+  </router-link>
+  <router-link to="/cart" class="quick-link-card">
     <img src="@/image/8-transparent.png" alt="สคริปต์แนะนำ" class="quick-link-img" />
-  </a>
-  <a href="https://maru-shop.rdcw.xyz/" target="_blank" class="quick-link-card">
-    <img src="@/image/7-transparent.png" alt="วิธีการสั่งซื้อ" class="quick-link-img" />
-  </a>
-  <a href="https://maru-shop.rdcw.xyz/" target="_blank" class="quick-link-card">
+  </router-link>
+  <router-link to="/contact" class="quick-link-card">
     <img src="@/image/6-transparent.png" alt="Discord" class="quick-link-img" />
-  </a>
+  </router-link>
 </div>
 <div class="category-header">
   <div class="category-header-title">หมวดหมู่แนะนำ</div>
@@ -120,20 +127,20 @@
       <img src="@/image/9.png" alt="Maru Hub" class="category-img" />
       <div class="category-info">
         <div class="category-title">คอมประกอบ</div>
-        <div class="category-desc">มีสินค้าทั้งหมด 5 ชิ้น</div>
-        <a href="https://maru-shop.rdcw.xyz/category/maruhub" target="_blank" class="category-btn">
+        <div class="category-desc">มีสินค้าทั้งหมด 3 ชิ้น</div>
+        <router-link to="/info" class="category-btn">
           ดูสินค้าในหมวดหมู่ทั้งหมด
-        </a>
+        </router-link>
       </div>
     </div>
     <div class="category-card-inner">
       <img src="@/image/10.png" alt="Pc Executor" class="category-img" />
       <div class="category-info">
         <div class="category-title">สินค้าไอที</div>
-        <div class="category-desc">มีสินค้าทั้งหมด 1 ชิ้น</div>
-        <a href="https://maru-shop.rdcw.xyz/category/pc-executor" target="_blank" class="category-btn">
+        <div class="category-desc">มีสินค้าทั้งหมด 2 ชิ้น</div>
+        <router-link to="/info" class="category-btn">
           ดูสินค้าในหมวดหมู่ทั้งหมด
-        </a>
+        </router-link>
       </div>
     </div>
   </div>
@@ -145,7 +152,7 @@
 <div class="product-recommend-row">
   <div class="product-card">
     <div class="product-img-wrap">
-      <img src="@/image/11.png" alt="Maru Hub Mobile" class="product-img" />
+      <img src="@/image/pm-10.png" alt="Maru Hub Mobile" class="product-img" />
       <div class="product-badge">PC</div>
     </div>
     <div class="product-info">
@@ -243,10 +250,16 @@
 </template>
 
 <script>
+import { AuthService } from '@/services/authService'
 export default {
   name: 'FixedRedNavbar',
+  data() {
+    return {
+      isLoggedIn: false
+    }
+  },
   mounted() {
-    // เพิ่มแอนิเมชันเข้า
+    // Animation
     const navBtns = document.querySelectorAll('.nav-btn');
     navBtns.forEach((btn, index) => {
       setTimeout(() => {
@@ -254,6 +267,30 @@ export default {
         btn.style.transform = 'translateY(0)';
       }, index * 50);
     });
+    this.checkLoginState();
+    window.addEventListener('storage', this.syncLoginState);
+  },
+  beforeUnmount() {
+    window.removeEventListener('storage', this.syncLoginState);
+  },
+  methods: {
+    logout() {
+      // Remove both AuthService and Google login
+      AuthService.logout();
+      localStorage.removeItem('auth');
+      sessionStorage.removeItem('auth');
+      this.isLoggedIn = false;
+      window.location.reload();
+    },
+    syncLoginState() {
+      this.checkLoginState();
+    },
+    checkLoginState() {
+      // Check both AuthService and Google login
+      const localAuth = localStorage.getItem('auth');
+      const sessionAuth = sessionStorage.getItem('auth');
+      this.isLoggedIn = AuthService.isLoggedIn() || !!localAuth || !!sessionAuth;
+    }
   }
 }
 </script>

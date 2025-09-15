@@ -2,7 +2,7 @@
   <div class="product-container">
     <!-- ซ้าย: รูปสินค้าและ thumbnail -->
     <div class="product-gallery">
-      <img class="main-image" src="@/image/11.png" alt="PC Set" />
+  <img class="main-image" src="/pm-10.png" alt="PC Set" />
     </div>
 
     <!-- ขวา: รายละเอียดสินค้า -->
@@ -35,18 +35,26 @@
       <div class="purchase-actions">
       </div>
     </div>
+    <div v-if="showPopup" class="popup-overlay">
+      <div class="popup-box">
+        <div class="popup-text">เพิ่มใส่ในตะกร้าเรียบร้อย</div>
+        <button class="popup-btn" @click="showPopup = false">ปิด</button>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
 import { useCartStore } from '@/stores/cartStore'
+import { ref } from 'vue'
 const cartStore = useCartStore()
+const showPopup = ref(false)
 
 const product = {
   id: 'A0170055',
   name: 'คอมประกอบ Next IT : Computer Set intel  i5 13500 ไม่มีการ์ดจอแยก POWER 600W 80+ White',
   price: 18900,
-  image: '/src/image/11.png',
+  image: '/pm-10.png',
   warranty: '20 วัน',
   specs: [
     'CPU : Intel Core i5-13500 Gen 13',
@@ -61,7 +69,7 @@ const product = {
 
 function addToCart() {
   cartStore.addToCart(product)
-  alert('เพิ่มสินค้าลงตะกร้าแล้ว!')
+  showPopup.value = true
 }
 </script>
 
@@ -233,6 +241,47 @@ function addToCart() {
 }
 .action-link:hover {
   color: #d32f2f;
+}
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.popup-box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px 28px 18px 28px;
+  box-shadow: 0 4px 24px #0002;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.popup-text {
+  font-size: 1.15rem;
+  color: #1976d2;
+  margin-bottom: 18px;
+  font-weight: bold;
+}
+.popup-btn {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.popup-btn:hover {
+  background: #1256a3;
 }
 @media (max-width: 1100px) {
   .product-container {

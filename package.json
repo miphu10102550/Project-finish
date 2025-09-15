@@ -10,12 +10,14 @@
   "dependencies": {
     "@ionic/vue": "^6.7.5",
     "@ionic/vue-router": "^6.7.5",
-    "firebase": "^12.0.0",
+    "firebase": "^12.2.1",
     "ionicons": "^8.0.13",
     "pinia": "^3.0.3",
+    "tsparticles": "^3.9.1",
     "typescript": "^4.0.0",
     "vue": "^3.0.0",
-    "vue-router": "^4.0.0"
+    "vue-router": "^4.0.0",
+    "vue3-particles": "^2.12.0"
   },
   "devDependencies": {
     "@vitejs/plugin-legacy": "^6.1.1",

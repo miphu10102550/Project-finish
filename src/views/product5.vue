@@ -11,35 +11,72 @@
         โปรโมชั่น Mouse ลด 50%
       </h1>
       <div class="product-meta">
-        <span>รหัสสินค้า: <b>A0170055</b></span>
+        <span>รหัสสินค้า: <b>A0170059</b></span>
         <span class="divider">|</span>
         <span>การรับประกันสินค้า <b>20 วัน</b></span>
       </div>
       <ul class="spec-list">
         <li><b>MX8650 mouse sensor</b></li>
-        <li><b>Charging time</b>1 hour.</li>
-        <li><b>Adjustable mouse sensitivity</b>800/1200/1,600 DPI</li>
-        <li><b>Connection support</b>Wireless / Bluetooth</li>
-        <li><b>Support</b>Windows / MacOS / iOS / Android</li>
+        <li><b>Charging time</b> 1 hour.</li>
+        <li><b>Adjustable mouse sensitivity</b> 800/1200/1,600 DPI</li>
+        <li><b>Connection support</b> Wireless / Bluetooth</li>
+        <li><b>Support</b> Windows / MacOS / iOS / Android</li>
         <li><b>Battery</b> 300 mAh</li>
-        <li><b>Product size</b>12 x 6.3 x 3.8 cm.</li>
-        <li><b>Supports pressing</b>3 Millions</li>
-        <li><b>Wireless working distance</b>10 meters</li>
-        <li><b>Available colors</b>black, white</li>
+        <li><b>Product size</b> 12 x 6.3 x 3.8 cm.</li>
+        <li><b>Supports pressing</b> 3 Millions</li>
+        <li><b>Wireless working distance</b> 10 meters</li>
+        <li><b>Available colors</b> black, white</li>
       </ul>
     </div>
 
     <!-- ขวาสุด: กล่องราคาและปุ่ม -->
     <div class="product-purchase">
       <div class="price-label">ราคาหน้าร้าน</div>
-  <div class="price-main">350.-</div>
+      <div class="price-main">350.-</div>
       <div class="price-note">ราคานี้เฉพาะออนไลน์เท่านั้น</div>
-      <button class="add-cart-btn">ใส่ตะกร้า</button>
-      <div class="purchase-actions">
+      <button class="add-cart-btn" @click="addToCart">ใส่ตะกร้า</button>
+    </div>
+    <div v-if="showPopup" class="popup-overlay">
+      <div class="popup-box">
+        <div class="popup-text">เพิ่มใส่ในตะกร้าเรียบร้อย</div>
+        <button class="popup-btn" @click="showPopup = false">ปิด</button>
       </div>
     </div>
   </div>
 </template>
+
+<script setup>
+import { useCartStore } from '@/stores/cartStore'
+import { ref } from 'vue'
+const cartStore = useCartStore()
+const showPopup = ref(false)
+
+const product = {
+  id: 'A0170059',
+  name: 'โปรโมชั่น Mouse ลด 50%',
+  price: 350,
+  image: '/src/image/15.png',
+  warranty: '20 วัน',
+  specs: [
+    'MX8650 mouse sensor',
+    'Charging time 1 hour.',
+    'Adjustable mouse sensitivity 800/1200/1,600 DPI',
+    'Connection support Wireless / Bluetooth',
+    'Support Windows / MacOS / iOS / Android',
+    'Battery 300 mAh',
+    'Product size 12 x 6.3 x 3.8 cm.',
+    'Supports pressing 3 Millions',
+    'Wireless working distance 10 meters',
+    'Available colors black, white',
+  ],
+}
+
+function addToCart() {
+  cartStore.addToCart(product)
+  showPopup.value = true
+}
+</script>
+
 
 <style scoped>
 .product-container {
@@ -223,5 +260,46 @@
     max-width: 400px;
     align-self: center;
   }
+}
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.popup-box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px 28px 18px 28px;
+  box-shadow: 0 4px 24px #0002;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.popup-text {
+  font-size: 1.15rem;
+  color: #1976d2;
+  margin-bottom: 18px;
+  font-weight: bold;
+}
+.popup-btn {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.popup-btn:hover {
+  background: #1256a3;
 }
 </style>

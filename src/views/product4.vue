@@ -11,7 +11,7 @@
         โปรโมชั่น 8.8 ลดเดือด 3 ชั่วโมงสุดท้าย!
       </h1>
       <div class="product-meta">
-        <span>รหัสสินค้า: <b>A0170055</b></span>
+        <span>รหัสสินค้า: <b>A0170058</b></span>
         <span class="divider">|</span>
         <span>การรับประกันสินค้า <b>20 วัน</b></span>
       </div>
@@ -33,12 +33,46 @@
       <div class="price-label">ราคาหน้าร้าน</div>
       <div class="price-main">359. - 559.</div>
       <div class="price-note">ราคานี้เฉพาะออนไลน์เท่านั้น</div>
-      <button class="add-cart-btn">ใส่ตะกร้า</button>
-      <div class="purchase-actions">
+      <button class="add-cart-btn" @click="addToCart">ใส่ตะกร้า</button>
+    </div>
+    <div v-if="showPopup" class="popup-overlay">
+      <div class="popup-box">
+        <div class="popup-text">เพิ่มใส่ในตะกร้าเรียบร้อย</div>
+        <button class="popup-btn" @click="showPopup = false">ปิด</button>
       </div>
     </div>
-  </div>
+</div>
 </template>
+
+<script setup>
+import { useCartStore } from '@/stores/cartStore'
+import { ref } from 'vue'
+const cartStore = useCartStore()
+const showPopup = ref(false)
+
+const product = {
+  id: 'A0170058',
+  name: 'โปรโมชั่น 8.8 ลดเดือด 3 ชั่วโมงสุดท้าย!',
+  price: 359,
+  image: '/src/image/14.png',
+  warranty: '20 วัน',
+  specs: [
+    'Microphone-Core: Dia 14mm Condenser',
+    'Polar Pattern: Cardioid',
+    'Frequency Response: 20Hz~20KHz',
+    'Sensitivity: -35dB+/-3dB(0dB=1V/Pa at 1kHz)',
+    'Maximum SPL: 110dB',
+    'S/N Radio: 70dB',
+    'Sampling Rate',
+    'Cable: USB A to C Cable 1.0m',
+  ],
+}
+
+function addToCart() {
+  cartStore.addToCart(product)
+  showPopup.value = true
+}
+</script>
 
 <style scoped>
 .product-container {
@@ -222,5 +256,46 @@
     max-width: 400px;
     align-self: center;
   }
+}
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.popup-box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px 28px 18px 28px;
+  box-shadow: 0 4px 24px #0002;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.popup-text {
+  font-size: 1.15rem;
+  color: #1976d2;
+  margin-bottom: 18px;
+  font-weight: bold;
+}
+.popup-btn {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.popup-btn:hover {
+  background: #1256a3;
 }
 </style>
